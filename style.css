@@ -1,0 +1,190 @@
+/* Enhanced Sticky Notes App Styles */
+:root {
+  --bg-color: #f0f4f8;
+  --text-color: #333;
+  --panel-bg: #fff;
+  --note-bg: #fff;
+  --note-shadow: rgba(0,0,0,0.1);
+  --accent-color: #ff4081;
+  --font-family: "Roboto", sans-serif;
+}
+[data-theme="dark"] {
+  --bg-color: #1e1e1e;
+  --text-color: #e0e0e0;
+  --panel-bg: #2c2c2c;
+  --note-bg: #2e2e2e;
+  --note-shadow: rgba(0,0,0,0.5);
+  --accent-color: #ff4081;
+}
+body {
+  font-family: var(--font-family);
+  background: var(--bg-color);
+  color: var(--text-color);
+  transition: background 0.3s, color 0.3s;
+}
+.header-inner {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.theme-wrapper, .tag-filter-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+#notification {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background: #fffae6;
+  border: 1px solid #ffecb3;
+  padding: 0.75rem 1rem;
+  border-radius: 5px;
+  display: none;
+  z-index: 1000;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+#wrapper {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.control-panel {
+  background: var(--panel-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--note-shadow);
+  margin-bottom: 2rem;
+}
+.rich-text-toolbar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.rich-text-toolbar button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  color: var(--accent-color);
+  transition: color 0.2s;
+}
+.rich-text-toolbar button:focus {
+  outline: 2px solid var(--accent-color);
+}
+.rich-text {
+  min-height: 80px;
+  max-width: 600px;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+  margin-bottom: 0.5rem;
+  outline: none;
+}
+.color-inputs {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.color-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.color-inputs input[type="color"] {
+  width: 40px;
+  height: 40px;
+  border: none;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: transform 0.2s;
+}
+.color-inputs input[type="color"]:hover {
+  transform: scale(1.1);
+}
+#createNote, #exportNotes, #importNotes {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--accent-color);
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  margin-right: 0.5rem;
+}
+#createNote:hover, #exportNotes:hover, #importNotes:hover {
+  background-color: darkred;
+}
+.notes-area {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+.note {
+  background: var(--note-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 1px 1px 5px var(--note-shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  animation: fadeIn 0.4s;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.note.pinned {
+  border: 2px solid var(--accent-color);
+  box-shadow: 0 0 10px var(--accent-color);
+}
+.note .note-image {
+  max-width: 100%;
+  border-radius: 6px;
+  margin-bottom: 0.5rem;
+}
+.note .category, .note .tags {
+  font-size: 0.85rem;
+  color: gray;
+  margin-bottom: 0.5rem;
+}
+.note .actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+.note i {
+  cursor: pointer;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+.note .fa-pencil:hover { color: green; }
+.note .fa-trash-can:hover { color: red; }
+.note .fa-star {
+  color: gold;
+  transition: color 0.3s;
+}
+.note .fa-star:hover {
+  color: orange;
+}
+.note .fa-bell {
+  color: var(--accent-color);
+}
+.note .fa-bell-slash {
+  color: gray;
+}
+@media (max-width: 600px) {
+  .header-inner, .control-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .notes-area {
+    grid-template-columns: 1fr;
+  }
+}

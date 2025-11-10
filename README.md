@@ -30,7 +30,3 @@ A sticky notes web app with advanced features for productivity and real-world us
 ## License
 Open source for personal and educational use.
 
----
-
-**Author:** Tanmay Rathi
-Feel free to contribute or suggest improvements!
